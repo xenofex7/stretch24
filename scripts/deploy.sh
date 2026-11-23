@@ -100,6 +100,14 @@ fi
 
 ok "Working tree is clean (branch: ${BRANCH})"
 
+if command -v gitleaks > /dev/null; then
+  info "Scanning git history for secrets..."
+  gitleaks git --redact --no-banner --verbose .
+  ok "No secrets found"
+else
+  warn "gitleaks not installed (brew install gitleaks) - skipping secret scan"
+fi
+
 # ── 3. Consistency check ──────────────────────────────────
 # Exercises, images, thumbs, precache list, prompts and all six languages
 # have to line up. Same check that runs in CI.
