@@ -1,7 +1,7 @@
 /* Stretch24 Service Worker – Cache-first, damit die App offline läuft */
 
 /* App-Shell: Version bei jeder Änderung an App-Dateien erhöhen. */
-const CACHE = 'stretch24-v24';
+const CACHE = 'stretch24-v25';
 
 /* Illustrationen liegen in einem eigenen Cache, der App-Updates überlebt -
  * sonst würde jeder Versions-Bump die komplette Bildstrecke erneut laden.
@@ -94,8 +94,12 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  // Navigationen tragen jetzt ?lang=, zeigen aber auf dieselbe Shell. Ohne
+  // ignoreSearch läge index.html für jede Sprache einmal im Cache und der
+  // erste Aufruf eines Sprach-Links bräuchte trotz Cache das Netz.
+  const matchOptions = event.request.mode === 'navigate' ? { ignoreSearch: true } : undefined;
   event.respondWith(
-    caches.match(event.request).then((cached) =>
+    caches.match(event.request, matchOptions).then((cached) =>
       cached ||
       fetch(event.request).then((res) => {
         const url = new URL(event.request.url);

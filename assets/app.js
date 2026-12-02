@@ -31,9 +31,21 @@
    * sprache wir nicht anbieten, und passt zum statischen Stand in index.html. */
   const DEFAULT_LANG = 'en';
 
-  function detectLang() {
+  const savedLang = () => {
     const saved = store.get('lang', null);
-    if (typeof saved === 'string' && LANG_CODES.includes(saved)) return saved;
+    return typeof saved === 'string' && LANG_CODES.includes(saved) ? saved : null;
+  };
+
+  /* ?lang=xx aus der Adresse, damit geteilte Links in der richtigen Sprache
+   * aufgehen. Unbekannte Werte werden verworfen. */
+  const urlLang = () => {
+    const code = new URLSearchParams(location.search).get('lang');
+    return typeof code === 'string' && LANG_CODES.includes(code) ? code : null;
+  };
+
+  function detectLang() {
+    const explicit = urlLang() || savedLang();
+    if (explicit) return explicit;
     for (const tag of navigator.languages || [navigator.language || '']) {
       const code = String(tag).slice(0, 2).toLowerCase();
       if (LANG_CODES.includes(code)) return code;
@@ -42,6 +54,28 @@
   }
 
   let lang = detectLang();
+  /* Nur eine ausdrückliche Wahl steht in der Adresse. Wer ohne Parameter
+   * kommt und nichts gewählt hat, bleibt auf der x-default-Fassung. */
+  let langInUrl = urlLang() !== null || savedLang() !== null;
+
+  /* Die Produktions-Adresse aus index.html, nicht location: lokal und auf
+   * Vorschau-Hosts soll das Canonical trotzdem aufs Live-Deployment zeigen. */
+  const canonicalEl = document.querySelector('link[rel="canonical"]');
+  const CANONICAL_BASE = canonicalEl ? canonicalEl.href : location.href;
+
+  /* Adresse und Canonical auf die angezeigte Sprachfassung ziehen, damit sie
+   * zu den hreflang-Angaben im Head passen. */
+  function syncLangUrl() {
+    const here = new URL(location.href);
+    if (langInUrl) here.searchParams.set('lang', lang);
+    else here.searchParams.delete('lang');
+    if (here.href !== location.href) history.replaceState(null, '', here);
+
+    if (!canonicalEl) return;
+    const canon = new URL(CANONICAL_BASE);
+    if (langInUrl) canon.searchParams.set('lang', lang);
+    canonicalEl.setAttribute('href', canon.href);
+  }
   const dict = () => I18N[lang] || I18N[DEFAULT_LANG];
 
   /* t('key', { name: 'X' }) füllt {platzhalter} im Text. */
@@ -656,6 +690,7 @@
 
   function applyLang() {
     document.documentElement.lang = lang;
+    syncLangUrl();
     document.title = t('metaTitle');
     document.querySelector('meta[name="description"]')?.setAttribute('content', t('metaDesc'));
     $('#lang-select').value = lang;
@@ -670,6 +705,7 @@
     const next = ev.target.value;
     if (!LANG_CODES.includes(next)) return;
     lang = next;
+    langInUrl = true;
     store.set('lang', lang);
     applyLang();
   });
