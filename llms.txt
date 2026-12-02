@@ -2,7 +2,7 @@
 
 > Free web app (PWA) with 24 guided stretching exercises and 8 ready-made routines. No account, no ads, no tracking, works offline. Available in German, English, French, Italian, Spanish and Portuguese. MIT licensed.
 
-Stretch24 is a static single-page app (plain HTML/CSS/vanilla JS, no framework, no build step). The interface language is picked from the browser and can be changed in the footer. All usage data (your own routines, streak, stats, sound setting) stays in the browser's localStorage and is never transmitted.
+Stretch24 is a static single-page app (plain HTML/CSS/vanilla JS, no framework, no build step). The interface language is picked from the browser, can be changed in the footer and can be addressed directly: https://xenofex7.github.io/stretch24/?lang=de and the same for en, fr, it, es and pt. The parameter only sets the language for that visit, the footer selection is what gets remembered. All usage data (your own routines, streak, stats, sound setting) stays in the browser's localStorage and is never transmitted.
 
 ## Links
 

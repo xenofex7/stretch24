@@ -28,7 +28,8 @@ device. Available in German, English, French, Italian, Spanish and Portuguese.
   spoken cues and signal tones
 - 8 ready-made routines, from a 4-minute wake-up to a 15-minute full body session
 - Custom routines: pick the exercises and the seconds per exercise
-- Six languages, picked from your browser settings and switchable in the footer
+- Six languages, picked from your browser settings, switchable in the footer
+  and linkable as `?lang=de`, `?lang=fr` and so on
 - Streak and stats, stored on your device only (localStorage)
 - Installable PWA, usable offline, keeps the screen on during a session
 - Dark mode following your system, switchable to light or dark in the footer
