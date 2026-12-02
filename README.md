@@ -69,7 +69,7 @@ format, cache discipline) are documented in [`CLAUDE.md`](CLAUDE.md).
 
 ### Exercise illustrations
 
-One PNG per exercise ID in `assets/img/`, 512 px, flat mint background, plus a
+One PNG per exercise ID in `assets/img/`, 512 px, flat lavender background, plus a
 256 px version in `assets/img/thumb/` for the exercise grid. Both are quantised
 with pngquant without dithering, which keeps the whole set around 300 KB. The app
 crops them round and mirrors left/right exercises with CSS, so only one direction

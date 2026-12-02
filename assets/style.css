@@ -4,18 +4,28 @@
    * Hälfte gilt, entscheidet color-scheme - per Voreinstellung das System,
    * sonst die Wahl im Footer (data-theme, gesetzt von app.js). */
   color-scheme: light dark;
-  --accent: light-dark(#10b981, #34d399);
-  --accent-soft: light-dark(#10b98122, #34d39922);
-  --accent-strong: light-dark(#047857, #6ee7b7);
-  --accent-ink: #05281c;   /* Text auf Akzent-Flächen, dunkel genug für AA in beiden Themes */
+  --accent: light-dark(#4f46e5, #818cf8);
+  --accent-soft: light-dark(#4f46e51f, #818cf82e);
+  --accent-strong: light-dark(#4338ca, #c4b5fd);
+  --accent-ink: light-dark(#ffffff, #14112b); /* Text auf Akzent-Flächen, je Theme die AA-taugliche Hälfte */
   --danger: light-dark(#e11d48, #fb7185);
-  --bg: light-dark(#f6faf8, #0d1614);
-  --surface: light-dark(#ffffff, #16211d);
-  --text: light-dark(#17332a, #e5f2ec);
-  --muted: light-dark(#566e64, #8aa79b);
-  --border: light-dark(#dcebe4, #223730);
-  --border-strong: light-dark(#6f8d80, #8aa79b); /* Formularfelder: mind. 3:1 gegen die Fläche */
-  --shadow: 0 4px 20px light-dark(rgba(23, 51, 42, 0.08), rgba(0, 0, 0, 0.35));
+  --bg: light-dark(#f7f7fb, #0c0a1d);
+  --surface: light-dark(#ffffff, #15122e);
+  --text: light-dark(#171433, #eeedf8);
+  --muted: light-dark(#5b5880, #a6a3c7);
+  --border: light-dark(#e4e2f2, #2a2648);
+  --border-strong: light-dark(#8b88ad, #6e6a99); /* Formularfelder: mind. 3:1 gegen die Fläche */
+  --shadow: 0 4px 20px light-dark(rgba(23, 20, 51, 0.08), rgba(0, 0, 0, 0.45));
+  --glow: 0 10px 30px light-dark(rgba(79, 70, 229, 0.22), rgba(168, 85, 247, 0.3));
+
+  /* Verlauf für Akzent-Text und Icon-Flächen: Indigo zu Violett zu Pink. */
+  --gradient: linear-gradient(100deg,
+    light-dark(#4f46e5, #818cf8) 0%,
+    light-dark(#9333ea, #a855f7) 50%,
+    light-dark(#db2777, #ec4899) 100%);
+  --gradient-soft: linear-gradient(135deg,
+    light-dark(rgba(79, 70, 229, 0.16), rgba(99, 102, 241, 0.25)),
+    light-dark(rgba(147, 51, 234, 0.16), rgba(168, 85, 247, 0.25)));
 
   /* Abstände: 4-px-Raster, die Zahl im Namen ist der Faktor (space-3 = 12 px). */
   --space-1: 0.25rem;
@@ -84,6 +94,14 @@
 }
 .skip-link:focus { transform: none; }
 
+.noscript-note {
+  max-width: var(--width-content);
+  margin: 0 auto;
+  padding: var(--space-5);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
 /* Lucide-Icons (Inline-SVG, erben Farbe über currentColor) */
 .icon {
   width: 1.25em; height: 1.25em;
@@ -95,7 +113,7 @@
 .btn-big .icon { width: 1.8rem; height: 1.8rem; }
 .streak-bar .icon { color: var(--accent-strong); }
 
-/* Illustrationen (assets/img): Bilder haben einen einfarbigen Mint-
+/* Illustrationen (assets/img): Bilder haben einen einfarbigen Lavendel-
  * Hintergrund und werden rund zugeschnitten. */
 img.figure-img {
   width: 100%; height: 100%;
@@ -112,14 +130,27 @@ html { -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif;
   background: var(--bg);
   color: var(--text);
-  line-height: 1.55;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3 { line-height: 1.2; margin: 0 0 var(--space-2); }
-.accent { color: var(--accent); }
+h1, h2, h3 { line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 var(--space-2); }
+h1 { font-weight: 800; }
+h2 { font-weight: 750; }
+.accent {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* Im erzwungenen Kontrastmodus wird der Verlauf weggeworfen - ohne diese
+ * Regel bliebe nur transparenter Text übrig. */
+@media (forced-colors: active) {
+  .accent { background: none; color: CanvasText; }
+}
 .muted { color: var(--muted); font-size: var(--text-sm); }
 
 .view { display: none; min-height: 100dvh; }
@@ -128,13 +159,13 @@ h1, h2, h3 { line-height: 1.2; margin: 0 0 var(--space-2); }
 /* ===== Hero ===== */
 .hero {
   background:
-    radial-gradient(1200px 500px at 80% -10%, var(--accent-soft), transparent),
-    radial-gradient(800px 400px at 10% 0%, var(--accent-soft), transparent);
+    radial-gradient(ellipse 50% 60% at 22% 0%, light-dark(rgba(99, 102, 241, 0.16), rgba(99, 102, 241, 0.35)), transparent 70%),
+    radial-gradient(ellipse 45% 55% at 76% 10%, light-dark(rgba(168, 85, 247, 0.14), rgba(168, 85, 247, 0.28)), transparent 70%);
   padding: var(--space-12) var(--space-5) var(--space-8);
 }
 .hero-inner { max-width: var(--width-content); margin: 0 auto; }
 .logo-row { display: flex; align-items: center; gap: var(--space-3); }
-.logo { width: 56px; height: 56px; }
+.logo { width: 56px; height: 56px; filter: drop-shadow(var(--glow)); }
 .hero h1 { font-size: var(--text-hero); letter-spacing: -0.02em; }
 .tagline { font-size: var(--text-md); color: var(--muted); margin: var(--space-2) 0 0; }
 
@@ -176,7 +207,7 @@ h1, h2, h3 { line-height: 1.2; margin: 0 0 var(--space-2); }
 .routine-card .routine-icon .icon {
   width: 2rem; height: 2rem;
   color: var(--accent-strong);
-  background: var(--accent-soft);
+  background: var(--gradient-soft);
   border-radius: var(--radius-md);
   padding: var(--space-2);
   box-sizing: content-box;
@@ -240,14 +271,15 @@ h1, h2, h3 { line-height: 1.2; margin: 0 0 var(--space-2); }
   font: inherit; cursor: pointer;
   border: 1px solid var(--border);
   background: var(--surface); color: var(--text);
-  border-radius: var(--radius-md); padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill); padding: var(--space-2) var(--space-5);
+  font-weight: 600;
   transition: transform 0.1s ease, background 0.15s ease;
 }
 .btn:active { transform: scale(0.97); }
 a.btn { text-decoration: none; display: inline-block; }
-.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); box-shadow: var(--glow); }
 .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
-.btn-ghost { background: transparent; border-color: transparent; color: var(--muted); }
+.btn-ghost { background: transparent; border-color: transparent; color: var(--muted); font-weight: 400; }
 .btn-ghost:hover { color: var(--text); }
 .btn-round {
   width: 3.2rem; height: 3.2rem; border-radius: 50%;
@@ -326,8 +358,8 @@ a.btn { text-decoration: none; display: inline-block; }
 .done-icon { animation: pop 0.5s ease; }
 .done-icon .icon {
   width: 5rem; height: 5rem;
-  color: var(--accent);
-  background: var(--accent-soft);
+  color: var(--accent-strong);
+  background: var(--gradient-soft);
   border-radius: 50%;
   padding: var(--space-4);
   box-sizing: content-box;
@@ -364,7 +396,7 @@ dialog {
   box-shadow: var(--shadow); padding: var(--space-6);
   max-width: min(92vw, 420px); text-align: center;
 }
-dialog::backdrop { background: rgba(10, 20, 16, 0.5); backdrop-filter: blur(3px); }
+dialog::backdrop { background: rgba(8, 6, 20, 0.6); backdrop-filter: blur(8px); }
 .dialog-pose .figure { width: 110px; height: 110px; color: var(--text); }
 dialog h2 { margin-top: var(--space-2); font-size: var(--text-lg); }
 dialog p { color: var(--muted); font-size: var(--text-sm); }

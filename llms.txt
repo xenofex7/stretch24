@@ -1,17 +1,42 @@
 # Stretch24
 
-> Freie Web-App (PWA) mit 24 geführten Dehnübungen. Komplett gratis, ohne Account, ohne Werbung, ohne Tracking, offline nutzbar. UI-Sprache Deutsch, Lizenz MIT.
+> Free web app (PWA) with 24 guided stretching exercises and 8 ready-made routines. No account, no ads, no tracking, works offline. Available in German, English, French, Italian, Spanish and Portuguese. MIT licensed.
 
-Stretch24 ist eine statische Single-Page-App (reines HTML/CSS/Vanilla-JS, kein Framework, kein Build-Schritt). Alle Nutzungsdaten bleiben im localStorage des Browsers.
+Stretch24 is a static single-page app (plain HTML/CSS/vanilla JS, no framework, no build step). The interface language is picked from the browser and can be changed in the footer. All usage data (your own routines, streak, stats, sound setting) stays in the browser's localStorage and is never transmitted.
 
-## Inhalte
+## Links
 
 - App: https://xenofex7.github.io/stretch24/
-- Quellcode: https://github.com/xenofex7/stretch24
-- Übungsdaten (24 Übungen, 6 Routinen): https://github.com/xenofex7/stretch24/blob/main/assets/data.js
+- Source code: https://github.com/xenofex7/stretch24
+- Exercise and routine data: https://github.com/xenofex7/stretch24/blob/main/assets/data.js
+- Translations (6 languages): https://github.com/xenofex7/stretch24/blob/main/assets/i18n.js
 - README: https://github.com/xenofex7/stretch24/blob/main/README.md
-- Lizenz (MIT): https://github.com/xenofex7/stretch24/blob/main/LICENSE
+- Design tokens: https://github.com/xenofex7/stretch24/blob/main/DESIGN.md
+- License (MIT): https://github.com/xenofex7/stretch24/blob/main/LICENSE
 
-## Hinweis
+## Routines
 
-Stretch24 ist kein Ersatz für medizinischen Rat.
+- Good morning: wake up gently, full body in 5 minutes
+- Desk break: neck, shoulders and wrists, standing, no mat needed
+- Full body 15: everything once, in a quarter of an hour
+- Back reset: length and relief for the spine
+- Hip opener: hips, glutes and groin for people who sit a lot
+- After sport: legs and calves after running, cycling or training
+- Wind down: slow down after the day, calmly toward sleep
+- Random mix: five random exercises, different every time
+
+You can also build your own routine from any of the 24 exercises and set 15 to 90 seconds per exercise.
+
+## Exercises
+
+Neck, shoulders and arms: neck side tilt, chin to chest, shoulder rolls, arm across chest, overhead triceps, chest opener, wrist stretch.
+
+Back and core: standing side bend, cat cow, child's pose, seated twist, downward dog, cobra, supine twist, full body stretch.
+
+Hips and legs: low lunge hip flexor, deep lunge, pigeon pose, butterfly, figure four, standing hamstring, standing forward fold, standing quad stretch, calf stretch at the wall.
+
+Exercises with a left and a right side are guided through both sides in turn.
+
+## Note
+
+Stretch24 is not a substitute for medical advice. Only stretch to a comfortable pull, never into pain. The exercise illustrations are AI generated.

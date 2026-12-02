@@ -36,7 +36,7 @@ Menschen und KI-Assistenten gleichermassen).
 ## Bilder
 
 - Übungs-Illustrationen liegen in `assets/img/<übungs-id>.png`, 512 px,
-  flacher Mint-Hintergrund, kein Glow/Verlauf. Generierung über den
+  flacher Lavendel-Hintergrund, kein Glow/Verlauf. Generierung über den
   Workflow **Generate exercise images** (Prompts in
   `tools/generate-images.mjs`).
 - Bei Links/Rechts-Übungen nur eine Richtung generieren – die App
