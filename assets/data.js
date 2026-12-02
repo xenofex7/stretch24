@@ -1,6 +1,6 @@
 /* Stretch24 – Übungsdaten & Routinen
  * Jede Übung hat eine Illustration in assets/img/<id>.png (512 px,
- * flacher Mint-Hintergrund, KI-generiert via tools/generate-images.mjs).
+ * flacher Lavendel-Hintergrund, KI-generiert via tools/generate-images.mjs).
  * Bei Links/Rechts-Übungen wird nur eine Richtung generiert – die App
  * spiegelt die zweite Seite per CSS.
  *

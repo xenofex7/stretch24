@@ -11,26 +11,40 @@ Sprache: Deutsch, konsistent mit `CLAUDE.md` und den Code-Kommentaren
 
 ## Farben
 
+Die Palette ist an die von [upnext](https://xenofex7.github.io/upnext/)
+angeglichen: Indigo, Violett und Pink auf tiefem Indigo-Schwarz.
+
 | Token | Light | Dark | Verwendung |
 | --- | --- | --- | --- |
-| `--accent` | `#10b981` | `#34d399` | Primärflächen, aktive Zustände |
-| `--accent-soft` | `#10b98122` | `#34d39922` | Hinterlegte Pillen und Icon-Flächen |
-| `--accent-strong` | `#047857` | `#6ee7b7` | Akzent-Text, Fokus-Ring, Fortschritt |
-| `--accent-ink` | `#05281c` | `#05281c` | Text **auf** Akzentflächen |
+| `--accent` | `#4f46e5` | `#818cf8` | Primärflächen, aktive Zustände |
+| `--accent-soft` | `#4f46e51f` | `#818cf82e` | Hinterlegte Pillen und Markierungen |
+| `--accent-strong` | `#4338ca` | `#c4b5fd` | Akzent-Text, Fokus-Ring, Fortschritt |
+| `--accent-ink` | `#ffffff` | `#14112b` | Text **auf** Akzentflächen |
 | `--danger` | `#e11d48` | `#fb7185` | Löschen-Aktionen |
-| `--bg` | `#f6faf8` | `#0d1614` | Seitenhintergrund |
-| `--surface` | `#ffffff` | `#16211d` | Karten, Dialoge, Felder |
-| `--text` | `#17332a` | `#e5f2ec` | Fliesstext |
-| `--muted` | `#566e64` | `#8aa79b` | Sekundärtext |
-| `--border` | `#dcebe4` | `#223730` | Trennlinien, Kartenrand |
-| `--border-strong` | `#6f8d80` | `#8aa79b` | Formularfeld-Rahmen (mind. 3:1) |
+| `--bg` | `#f7f7fb` | `#0c0a1d` | Seitenhintergrund |
+| `--surface` | `#ffffff` | `#15122e` | Karten, Dialoge, Felder |
+| `--text` | `#171433` | `#eeedf8` | Fliesstext |
+| `--muted` | `#5b5880` | `#a6a3c7` | Sekundärtext |
+| `--border` | `#e4e2f2` | `#2a2648` | Trennlinien, Kartenrand |
+| `--border-strong` | `#8b88ad` | `#6e6a99` | Formularfeld-Rahmen (mind. 3:1) |
+
+Dazu zwei Verläufe und ein Schein, die den upnext-Look tragen:
+
+| Token | Verwendung |
+| --- | --- |
+| `--gradient` | Akzent-Text (Indigo zu Violett zu Pink), via `background-clip: text` |
+| `--gradient-soft` | Icon-Flächen: Routinen-Icon, Abschluss-Icon |
+| `--glow` | Farbiger Schein unter Logo und Primär-Button |
 
 Kontrast-Regeln, die nicht verhandelbar sind:
 
-- Text auf Akzentflächen ist **immer** `--accent-ink`, nie `#fff`. Weiss
-  auf Grün erreicht in keinem der beiden Themes AA.
+- Text auf Akzentflächen ist **immer** `--accent-ink`. Welche Hälfte das
+  ist, hängt am Theme: Weiss auf `#4f46e5` (6.3:1), dunkles Indigo auf
+  `#818cf8` (6.3:1). Ein fester Wert für beide Themes geht hier nicht.
 - Bedienelement-Rahmen und Fortschrittsanzeigen brauchen 3:1 gegen ihre
   Fläche, deshalb `--border-strong` bzw. `--accent-strong`.
+- Verlaufs-Text (`.accent`) ist dekorativ und steht nie allein: im Hero
+  trägt `Stretch` in `--text` die Aussage, `24` ist der Akzent.
 - Neue Farbwerte kommen als Token dazu, immer als `light-dark()`-Paar.
   Direkte Hex-Werte in Regeln sind ein Fehler (Ausnahme: der
   Dialog-Backdrop, der in beiden Themes gleich dunkel sein soll).
@@ -63,8 +77,9 @@ passende Statusleiste bekommt.
 
 ## Typografie
 
-Ein Font-Stack (`system-ui`), keine Webfonts. Zeilenhöhe 1.55 im Fliesstext,
-1.2 in Überschriften.
+Ein Font-Stack (`-apple-system` vor `system-ui`, wie bei upnext), keine
+Webfonts. Zeilenhöhe 1.6 im Fliesstext, 1.2 in Überschriften, überall
+`letter-spacing: -0.02em` auf Überschriften. `h1` ist 800, `h2` 750.
 
 | Token | Wert | Verwendung |
 | --- | --- | --- |
@@ -86,9 +101,9 @@ soll, ist es meist eine Frage von Farbe (`--muted`) oder Gewicht.
 | --- | --- | --- |
 | `--radius-xs` | 4 px | Fortschrittssegmente |
 | `--radius-sm` | 8 px | Kleine Icon-Buttons |
-| `--radius-md` | 12 px | Buttons, Eingabefelder, Skip-Link |
+| `--radius-md` | 12 px | Eingabefelder, Skip-Link, Icon-Flächen |
 | `--radius-lg` | 18 px | Karten, Dialoge |
-| `--radius-pill` | 999 px | Pillen und Badges |
+| `--radius-pill` | 999 px | Buttons, Pillen und Badges |
 
 `border-radius: 50%` bleibt als Literal stehen, wo ein echter Kreis
 gemeint ist (runde Buttons, Illustrations-Zuschnitt): das ist eine
@@ -113,7 +128,8 @@ jeweiligen Komponente:
   braucht (runde Buttons, Routinen-Icon, Abschluss-Icon), wird in `rem`
   überschrieben.
 - Illustrationen: 82 px im Raster (256er-Thumb), 110 px im Dialog,
-  bis 300 px im Player (jeweils 512er-Bild).
+  bis 300 px im Player (jeweils 512er-Bild). Der Bild-Hintergrund ist ein
+  flaches Lavendel (`#EDEBFA`), passend zur Indigo-Palette.
 - Alles, was angetippt wird, ist mindestens 44 × 44 px (`2.75rem`).
 
 ## Bewegung

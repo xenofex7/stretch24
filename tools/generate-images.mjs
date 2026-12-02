@@ -28,14 +28,14 @@ const IMG_DIR = resolve(ROOT, 'assets/img');
 const KEY = process.env.OPENAI_API_KEY;
 
 const BASE_PROMPT = (pose) =>
-  `Minimalist flat vector illustration of a young woman with teal hair in a ` +
-  `small bun, wearing a dark teal t-shirt and teal shorts, barefoot, ${pose}. ` +
+  `Minimalist flat vector illustration of a young woman with deep indigo hair ` +
+  `in a small bun, wearing a dark indigo t-shirt and violet shorts, barefoot, ${pose}. ` +
   `The stretching pose must be clearly recognizable and anatomically correct. ` +
   `Full body visible including feet, character centered, same size and ` +
   `framing in every image. Simple rounded shapes, no facial features, no ` +
-  `outlines. Flat matte solid colors only: dark teal shirt, teal shorts, ` +
+  `outlines. Flat matte solid colors only: dark indigo shirt, violet shorts, ` +
   `warm beige skin. The entire background is one single uniform flat pale ` +
-  `mint green color fill (#E9F7F1), exactly like a solid paint-bucket fill. ` +
+  `lavender color fill (#EDEBFA), exactly like a solid paint-bucket fill. ` +
   `STRICTLY FORBIDDEN: glow, aura, halo, soft light, rim light, vignette, ` +
   `gradients, color bleed around the figure, shadows, lighting effects, ` +
   `floor line, props, text. The figure has crisp hard edges directly ` +
