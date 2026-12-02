@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /* Stretch24 – Illustrations-Generator (einmaliges Werkzeug, NICHT Teil der Webapp)
  *
- * Generiert die Übungs-Illustrationen über die OpenAI-Images-API (gpt-image-1)
+ * Generiert die Übungs-Illustrationen über die OpenAI-Images-API
+ * (gpt-image-2.6-sunburst; gpt-image-1 ist seit 23.10.2026 abgeschaltet)
  * und legt sie als assets/img/<id>.png ab. Danach werden die IMG_ASSETS-Liste
  * und die Cache-Versionen in sw.js automatisch aktualisiert.
  *
@@ -76,6 +77,7 @@ const args = Object.fromEntries(process.argv.slice(2).map((a) => {
 }));
 const only = args.only ? args.only.split(',').map((s) => s.trim()).filter(Boolean) : null;
 const force = args.force === 'true';
+const MODEL = 'gpt-image-2.6-sunburst';
 const quality = ['low', 'medium', 'high'].includes(args.quality) ? args.quality : 'high';
 
 if (!KEY) {
@@ -92,10 +94,11 @@ async function generate(id, pose) {
   if (hasReference) {
     // Edits-Endpoint: Referenzbild mitgeben, damit Figur & Stil konsistent bleiben
     const form = new FormData();
-    form.append('model', 'gpt-image-1');
+    form.append('model', MODEL);
     form.append('prompt', `Same character, outfit and art style as the reference image, now ${pose}. ${BASE_PROMPT(pose)}`);
     form.append('size', '1024x1024');
     form.append('quality', quality);
+    form.append('background', 'opaque');
     form.append('image[]', new Blob([readFileSync(REFERENCE)], { type: 'image/png' }), '_reference.png');
     res = await fetch('https://api.openai.com/v1/images/edits', {
       method: 'POST',
@@ -107,10 +110,11 @@ async function generate(id, pose) {
       method: 'POST',
       headers: { Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: 'gpt-image-1',
+        model: MODEL,
         prompt,
         size: '1024x1024',
         quality,
+        background: 'opaque',
         output_format: 'png',
       }),
     });
