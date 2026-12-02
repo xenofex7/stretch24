@@ -73,7 +73,7 @@ jobs:
             echo "Keine neuen Bilder – nichts zu committen."
             exit 0
           fi
-          git commit -m "Generate AI exercise illustrations (gpt-image-1)"
+          git commit -m "Generate AI exercise illustrations"
           git push
 
       - name: Pages-Deploy anstossen
