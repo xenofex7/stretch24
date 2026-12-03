@@ -12,7 +12,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Added
 - Every exercise now comes with its own illustration, so you can see at a glance how to do each stretch
 - Each language now has its own web address, so you land directly in your language and can share links that open in the right one
-- The app now shows which version you are using
 
 ### Changed
 - Fresh new look across the whole app, with a cleaner and more consistent design
